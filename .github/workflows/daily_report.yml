@@ -1,0 +1,24 @@
+name: Daily Space Defense Research
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # KST 07:00
+  workflow_dispatch:
+
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Generate report
+        run: python daily_space_defense_report.py --output reports/latest.md
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-space-defense-report
+          path: reports/latest.md
